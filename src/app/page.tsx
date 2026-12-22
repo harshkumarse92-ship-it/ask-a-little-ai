@@ -1,5 +1,14 @@
+import Link from "next/link";
 import { LessonList } from "@/components/LessonList";
 import { LittleAi } from "@/components/LittleAi";
+import { getPageMetadata } from "@/site";
+
+export const metadata = getPageMetadata({
+  title: "Learn how AI works with small games",
+  description:
+    "New to AI? Learn how it works with free two-minute games for beginners. Plain words, no code and no sign-up.",
+  path: "/",
+});
 
 const Home = () => (
   <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-8 sm:gap-10 sm:py-14">
@@ -15,6 +24,15 @@ const Home = () => (
       </div>
     </div>
     <LessonList />
+    <p className="text-body">
+      Rather read?{" "}
+      <Link
+        href="/answers"
+        className="font-bold text-action underline underline-offset-4"
+      >
+        See AI explained in plain words
+      </Link>
+    </p>
   </main>
 );
 

@@ -1,12 +1,22 @@
-import type { Metadata } from "next";
+import { LessonDetails } from "@/components/LessonDetails";
 import { NextWordGame } from "@/lessons/next-word-prediction/NextWordGame";
-import { getPageTitle } from "@/lessons/lessons";
+import { getLessonHref, getLessonTitle } from "@/lessons/lessons";
+import { getPageMetadata } from "@/site";
 
-export const metadata: Metadata = {
-  title: getPageTitle("next-word-prediction"),
-  description: "Play a two-minute game to see how a chatbot picks its words.",
-};
+const slug = "next-word-prediction";
 
-const NextWordPredictionPage = () => <NextWordGame />;
+export const metadata = getPageMetadata({
+  title: getLessonTitle(slug),
+  description:
+    "Play a free two-minute game to see how a chatbot picks its words. For beginners. No code.",
+  path: getLessonHref(slug),
+});
+
+const NextWordPredictionPage = () => (
+  <>
+    <LessonDetails slug={slug} />
+    <NextWordGame />
+  </>
+);
 
 export default NextWordPredictionPage;

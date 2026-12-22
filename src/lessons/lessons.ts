@@ -27,6 +27,5 @@ export type LessonSlug = (typeof lessons)[number]["slug"];
 
 export const getLessonHref = (slug: LessonSlug) => `/lessons/${slug}`;
 
-/** The title shown on the browser tab. */
-export const getPageTitle = (slug: LessonSlug) =>
-  `${lessons.find((lesson) => lesson.slug === slug)?.title} | Ask a Little AI`;
+export const getLessonTitle = (slug: LessonSlug) =>
+  lessons[lessons.findIndex((lesson) => lesson.slug === slug)].title;

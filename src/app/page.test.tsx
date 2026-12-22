@@ -26,6 +26,14 @@ describe("Home", () => {
     );
   });
 
+  it("links to the answers for people who would rather read", () => {
+    render(<Home />);
+
+    expect(
+      screen.getByRole("link", { name: "See AI explained in plain words" }),
+    ).toHaveAttribute("href", "/answers");
+  });
+
   it("sends a new player to lesson 1", () => {
     render(<Home />);
 
@@ -50,7 +58,7 @@ describe("Home", () => {
     render(<Home />);
 
     expect(screen.getByText(/played every lesson/)).toBeInTheDocument();
-    expect(screen.getAllByRole("link")).toHaveLength(lessons.length);
+    expect(screen.getAllByRole("link")).toHaveLength(lessons.length + 1);
   });
 
   it("still works when the browser blocks storage", () => {

@@ -91,7 +91,19 @@ Lessons 1 and 2 were built before these rules, so they don't follow all of them 
 - **Mark finished lessons with the word "Played".** No scores, streaks or locked lessons.
 - **Past about 8 lessons, group them** under short topic headings. That number is our guess, so check it with beginners.
 
-To add a lesson, add it to `src/lessons/lessons.ts`. The homepage and the next lesson button update themselves.
+To add a lesson, add it to `src/lessons/lessons.ts` and its answer to `src/lessons/answers.ts`. The homepage, the next lesson button, the answers page and the sitemap update themselves.
+
+## Help people and AI tools find it
+
+Many AI tools read a page without playing the game, so they never see what is behind a button.
+
+- **Every lesson has a written answer** in `src/lessons/answers.ts`. It shows on the answers page.
+- **Use the question a beginner would ask,** such as "How does AI learn?"
+- **Answer it in the first two sentences.** They should make sense if someone quotes only those.
+- **Keep the game and the answer in step.** If one changes, check the other.
+- **Every page needs its own title and description.** Use `getPageMetadata`.
+- **Add the lesson to the table in the [README](../README.md).**
+- **Write for people, not for robots.** No repeated keywords, hidden text or made-up claims.
 
 ## Before you publish
 
@@ -103,6 +115,7 @@ To add a lesson, add it to `src/lessons/lessons.ts`. The homepage and the next l
 
 ## Where these come from
 
+- Being found: [Google's guide to AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [OpenAI's crawlers](https://developers.openai.com/api/docs/bots), [Bing on sitemaps](https://blogs.bing.com/webmaster/July-2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search) and [Vercel's study of AI crawlers](https://vercel.com/blog/the-rise-of-the-ai-crawler)
 - Colour: W3C on [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum), [shape contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) and [use of colour](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)
 - Icons: [Nielsen Norman Group](https://www.nngroup.com/articles/icon-usability/)
 - Words: W3C on [clear content](https://www.w3.org/TR/coga-usable/), and the [ISO plain language standard](https://www.iplfederation.org/advancing-standards)

@@ -28,7 +28,7 @@ export const LessonList = () => {
           </Link>
         )}
         <p className="text-body text-muted">
-          2 minutes each. No code. No sign-up.
+          Free, for beginners. 2 minutes each. No code. No sign-up.
         </p>
       </div>
 

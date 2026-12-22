@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Andika } from "next/font/google";
 import "./globals.css";
 
@@ -8,11 +7,6 @@ const andika = Andika({
   weight: ["400", "700"],
   subsets: ["latin"],
 });
-
-export const metadata: Metadata = {
-  title: "Ask a Little AI",
-  description: "Small games that explain big AI ideas. No code, no jargon.",
-};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
