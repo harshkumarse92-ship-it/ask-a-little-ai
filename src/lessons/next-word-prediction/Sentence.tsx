@@ -3,15 +3,13 @@ import type { Card } from "./cards";
 type SentenceProps = { card: Card; filledWord?: string };
 
 export const Sentence = ({ card, filledWord }: SentenceProps) => (
-  <p
-    className={`font-display leading-snug font-medium ${filledWord ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}
-  >
+  <p className="text-lead">
     {card.context && (
       <mark className="rounded-md bg-robot/30 px-1.5 text-ink">{card.context}</mark>
     )}{" "}
     {card.sentence}{" "}
     {filledWord ? (
-      <strong className="inline-block font-semibold text-action underline decoration-3 underline-offset-4 motion-safe:animate-pop">
+      <strong className="inline-block font-bold text-action underline decoration-3 underline-offset-4 motion-safe:animate-pop">
         {filledWord}
       </strong>
     ) : (

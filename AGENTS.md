@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Lesson rules
+
+Before you write or change a lesson, a screen, a picture, a colour or any wording, read [docs/lesson-rules.md](docs/lesson-rules.md) and follow it. Check your work against it before you say it is done.

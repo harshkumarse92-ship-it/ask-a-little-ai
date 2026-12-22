@@ -1,6 +1,8 @@
+import type { PictureName } from "@/components/Picture";
+
 export type Choice = {
   word: string;
-  emoji: string;
+  picture: PictureName;
   /** Made-up chance out of 100. A card's chances add up to 100. */
   chance: number;
   /** Replaces the usual result heading when this pick deserves its own. */
@@ -19,37 +21,38 @@ export type Card = {
 
 export const cards: Card[] = [
   {
-    id: "morning-drink",
-    sentence: "I drink my morning",
+    id: "rainy-day",
+    context: "It’s raining.",
+    sentence: "I’ll take my",
     choices: [
-      { word: "coffee", emoji: "☕", chance: 70 },
-      { word: "tea", emoji: "🍵", chance: 29 },
-      { word: "bicycle", emoji: "🚲", chance: 1 },
+      { word: "umbrella", picture: "umbrella", chance: 90 },
+      { word: "sunglasses", picture: "sunglasses", chance: 8 },
+      { word: "pizza", picture: "pizza", chance: 2 },
     ],
     explanation:
-      "I’ve read “morning coffee” lots of times. I’ve almost never read about anyone drinking a bicycle!",
+      "“Raining” was my clue! I’ve often read “raining” and “umbrella” close together.",
   },
   {
-    id: "morning-drink-london",
-    context: "I’m in London.",
-    sentence: "I drink my morning",
+    id: "sunny-day",
+    context: "It’s sunny.",
+    sentence: "I’ll take my",
     choices: [
-      { word: "coffee", emoji: "☕", chance: 38 },
-      { word: "tea", emoji: "🍵", chance: 61 },
-      { word: "bicycle", emoji: "🚲", chance: 1 },
+      { word: "umbrella", picture: "umbrella", chance: 9 },
+      { word: "sunglasses", picture: "sunglasses", chance: 89 },
+      { word: "pizza", picture: "pizza", chance: 2 },
     ],
     explanation:
-      "“London” was a clue! It made tea more likely. Clues like this are called context.",
+      "One word changed, from “raining” to “sunny”. So my guess changed too! Clues like this are called context.",
   },
   {
     id: "made-up-country",
     sentence: "The capital of Zubrovia is",
     choices: [
-      { word: "Zubrov", emoji: "🏰", chance: 62 },
-      { word: "Paris", emoji: "🗼", chance: 8 },
+      { word: "Zubrov", picture: "city", chance: 62 },
+      { word: "Paris", picture: "city", chance: 8 },
       {
         word: "“I don’t know”",
-        emoji: "🤷",
+        picture: "question",
         chance: 30,
         resultHeading: "Smart! “I don’t know” is the honest answer.",
       },

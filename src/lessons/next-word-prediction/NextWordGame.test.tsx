@@ -27,36 +27,36 @@ describe("NextWordGame", () => {
 
   it("hides the chances until the player picks a word", () => {
     startGame();
-    expect(screen.queryByText("70 out of 100")).not.toBeInTheDocument();
+    expect(screen.queryByText("90 out of 100")).not.toBeInTheDocument();
 
-    clickButton("coffee");
+    clickButton("umbrella");
 
-    expect(screen.getByText("70 out of 100")).toBeInTheDocument();
+    expect(screen.getByText("90 out of 100")).toBeInTheDocument();
     expect(screen.getByText(/made these numbers up/i)).toBeInTheDocument();
     expect(
       screen.getByRole("heading", {
-        name: "You and Little AI both picked coffee!",
+        name: "You and Little AI both picked umbrella!",
       }),
     ).toHaveFocus();
   });
 
-  it("tells the player when their pick differs from the top guess", () => {
+  it("stays friendly when the pick differs from the top guess", () => {
     startGame();
 
-    clickButton("bicycle");
+    clickButton("pizza");
 
     expect(
       screen.getByRole("heading", {
-        name: "You picked bicycle. Little AI picked coffee.",
+        name: "Fun pick! Little AI’s guess was umbrella.",
       }),
     ).toHaveFocus();
   });
 
   it("praises the player for saying they don’t know", () => {
     startGame();
-    clickButton("coffee");
+    clickButton("umbrella");
     clickButton("Next card");
-    clickButton("tea");
+    clickButton("sunglasses");
     clickButton("Next card");
 
     clickButton("“I don’t know”");
@@ -69,10 +69,10 @@ describe("NextWordGame", () => {
   it("plays through to the big idea and restarts", () => {
     startGame();
 
-    clickButton("coffee");
+    clickButton("umbrella");
     clickButton("Next card");
-    expect(screen.getByText("I’m in London.")).toBeInTheDocument();
-    clickButton("tea");
+    expect(screen.getByText("It’s sunny.")).toBeInTheDocument();
+    clickButton("sunglasses");
     clickButton("Next card");
     clickButton("Zubrov");
     clickButton("See the big idea");

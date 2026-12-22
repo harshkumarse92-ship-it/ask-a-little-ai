@@ -1,9 +1,13 @@
-export type Mood = "thinking" | "happy" | "surprised";
+export type Mood = "thinking" | "happy";
+
+const eyes: Record<Mood, React.SVGProps<SVGEllipseElement>> = {
+  thinking: { cy: 54, rx: 6, ry: 7 },
+  happy: { cy: 57, rx: 6, ry: 8 },
+};
 
 const mouths: Record<Mood, React.ReactNode> = {
-  thinking: <path d="M53 76h14" />,
-  happy: <path d="M49 72q11 11 22 0" />,
-  surprised: <circle cx="60" cy="76" r="4" />,
+  thinking: <path d="M55 74h10" />,
+  happy: <path d="M50 71q10 9 20 0" />,
 };
 
 type LittleAiProps = { mood: Mood; className?: string };
@@ -17,30 +21,30 @@ export const LittleAi = ({ mood, className = "w-28" }: LittleAiProps) => (
     fill="none"
     strokeLinecap="round"
   >
-    <path d="M60 32V18" stroke="var(--color-robot-edge)" strokeWidth="5" />
-    <circle cx="60" cy="13" r="7" fill="var(--color-action)" />
     <path
-      d="M38 112 25 121M82 112l14-11"
+      d="M38 109q-13 3-15 15M82 109q13 3 15 15"
       stroke="var(--color-robot-edge)"
-      strokeWidth="8"
+      strokeWidth="12"
     />
-    <g fill="var(--color-robot-edge)">
-      <rect x="7" y="51" width="14" height="24" rx="7" />
-      <rect x="99" y="51" width="14" height="24" rx="7" />
-      <rect x="37" y="94" width="46" height="40" rx="16" />
-    </g>
-    <rect x="37" y="94" width="46" height="35" rx="16" fill="var(--color-robot)" />
-    <rect x="14" y="30" width="92" height="70" rx="28" fill="var(--color-robot-edge)" />
-    <rect x="14" y="30" width="92" height="65" rx="28" fill="var(--color-robot)" />
-    <rect x="25" y="41" width="70" height="46" rx="20" fill="white" />
+    <rect x="33" y="88" width="54" height="49" rx="20" fill="var(--color-robot-edge)" />
+    <rect x="33" y="88" width="54" height="44" rx="20" fill="var(--color-robot)" />
+    <circle cx="60" cy="116" r="6" fill="var(--color-action)" />
+
+    <path d="M60 28V16" stroke="var(--color-robot-edge)" strokeWidth="7" />
+    <circle cx="60" cy="11" r="9" fill="var(--color-action)" />
+    <rect x="2" y="48" width="18" height="30" rx="9" fill="var(--color-robot-edge)" />
+    <rect x="100" y="48" width="18" height="30" rx="9" fill="var(--color-robot-edge)" />
+    <rect x="9" y="25" width="102" height="77" rx="32" fill="var(--color-robot-edge)" />
+    <rect x="9" y="25" width="102" height="71" rx="32" fill="var(--color-robot)" />
+    <rect x="21" y="37" width="78" height="48" rx="22" fill="var(--color-ink)" />
     <g
-      fill="var(--color-on-robot)"
+      fill="white"
       className="origin-center [transform-box:fill-box] motion-safe:animate-blink"
     >
-      <circle cx="46" cy={mood === "thinking" ? 57 : 61} r="5.5" />
-      <circle cx="74" cy={mood === "thinking" ? 57 : 61} r="5.5" />
+      <ellipse cx="43" {...eyes[mood]} />
+      <ellipse cx="77" {...eyes[mood]} />
     </g>
-    <g stroke="var(--color-on-robot)" strokeWidth="4">
+    <g stroke="white" strokeWidth="4.5">
       {mouths[mood]}
     </g>
   </svg>

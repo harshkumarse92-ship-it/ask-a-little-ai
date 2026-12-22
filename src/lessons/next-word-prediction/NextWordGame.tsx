@@ -18,7 +18,7 @@ const getTopChoice = (choices: Choice[]) =>
 const getResultHeading = (picked: Choice, topChoice: Choice) => {
   if (picked.resultHeading) return picked.resultHeading;
   if (picked === topChoice) return `You and Little AI both picked ${picked.word}!`;
-  return `You picked ${picked.word}. Little AI picked ${topChoice.word}.`;
+  return `Fun pick! Little AI’s guess was ${topChoice.word}.`;
 };
 
 const getNextLabel = (step: number) => {
@@ -70,7 +70,7 @@ export const NextWordGame = () => {
     if (step === STORY_STEP) return "Guess what comes next!";
     if (step === BIG_IDEA_STEP) return "You did it! Here’s the big idea";
     if (picked && topChoice) return getResultHeading(picked, topChoice);
-    return "You are the AI. Pick the next word!";
+    return "Which word comes next?";
   };
 
   return (
@@ -78,12 +78,12 @@ export const NextWordGame = () => {
       <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-5 pt-4">
         <Link
           href="/"
-          className="flex min-h-11 items-center font-bold text-muted underline underline-offset-4"
+          className="flex min-h-11 items-center text-small font-bold text-muted underline underline-offset-4"
         >
           Home
         </Link>
         <Progress step={step} />
-        <h1 className="sr-only font-bold text-muted sm:not-sr-only">You are the AI</h1>
+        <h1 className="sr-only text-small font-bold text-muted sm:not-sr-only">You are the AI</h1>
       </header>
 
       <section
@@ -93,7 +93,7 @@ export const NextWordGame = () => {
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="scroll-mt-24 font-display text-3xl leading-tight font-semibold text-balance outline-none sm:text-4xl"
+          className="scroll-mt-24 text-heading font-bold tracking-tight text-balance outline-none"
         >
           {getHeading()}
         </h2>

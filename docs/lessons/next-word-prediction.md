@@ -10,15 +10,15 @@ You say, "I'm so hungry! Let's order a..." and your friend says, "...pizza!" The
 
 ## Game
 
-You are the AI. Pick the next word, then see the AI's chances for each choice. The chances are made up, and the game must say so.
+Pick the next word, then see the AI's chances for each choice. The chances are made up, and the game must say so.
 
 | Card | Choices |
 | --- | --- |
-| I drink my morning ___ | coffee / tea / bicycle |
-| **I'm in London.** I drink my morning ___ | coffee / tea / bicycle |
+| **It's raining.** I'll take my ___ | umbrella / sunglasses / pizza |
+| **It's sunny.** I'll take my ___ | umbrella / sunglasses / pizza |
 | The capital of Zubrovia is ___ | Zubrov / Paris / "I don't know" |
 
-- After card 2: the extra sentence shifted the chances. Context changes the guess.
+- After card 2: one word changed, so the chances changed. Context changes the guess.
 - After card 3: Zubrovia isn't a real country. A chatbot can still give an answer that sounds right.
 
 ## What we simplified

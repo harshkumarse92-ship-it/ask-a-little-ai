@@ -10,7 +10,7 @@ Keep each pull request small: one lesson, or one fix.
 4. **One takeaway sentence.**
 5. **"What we simplified"**, a short note on what the lesson left out.
 
-Simple, but never wrong. Label made-up numbers as made up.
+Follow the [lesson rules](docs/lesson-rules.md). They cover questions, wording, pictures and colours.
 
 Lessons are scripted: no AI API calls, no accounts and no personal data.
 
