@@ -4,6 +4,14 @@ Follow these for every lesson and every screen. They apply to people and to AI c
 
 If a rule gets in the way of understanding, say so in the pull request and change the rule here.
 
+## Always write down what you learn
+
+- **Before you start,** read [what we've learned](learnings.md), so we don't repeat a mistake.
+- **When you learn something** about design, wording or how people learn, add it to that page in the same change. It can come from a test, feedback, research or a bug.
+- **Say how you know.** Real people count most. AI agents count least.
+- **If it should shape every lesson,** add or change a rule on this page too. Change the old rule instead of adding a second one that disagrees.
+- **If you learned nothing new,** add nothing.
+
 ## Plan the learning first
 
 Answer these in the lesson plan before you build:
@@ -89,6 +97,7 @@ To add a lesson, add it to `src/lessons/lessons.ts`. The homepage and the next l
 2. Play every answer at phone width and read each result.
 3. Go through this page once more.
 4. [Test it](test-a-lesson.md) with 3 to 5 beginners. Also ask "What is this picture?" If you haven't done this yet, say so in the lesson plan. AI agents don't count as beginners.
+5. Add anything new to [what we've learned](learnings.md).
 
 ## Where these come from
 

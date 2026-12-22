@@ -41,6 +41,7 @@ If you can, ask question 2 again 2 or 3 days later.
 - "I liked it" is not a score. People can enjoy a lesson and learn little.
 - Check whether the wrong idea they started with is still there.
 - A few people can show you problems. They can't prove that a lesson works.
+- Add what you found to [what we've learned](learnings.md), even if you haven't fixed it yet.
 - Fix the biggest problem first, then test again with new people.
 
 ## Rehearse with AI agents first

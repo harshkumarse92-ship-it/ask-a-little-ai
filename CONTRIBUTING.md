@@ -18,4 +18,5 @@ Lessons are scripted: no AI API calls, no accounts and no personal data.
 
 1. Write the lesson plan in `docs/lessons/` and try it on paper with 3 people who don't work in tech. [Test a lesson](docs/test-a-lesson.md) has a script.
 2. Create a branch from `main` and build it, with tests. Add it to `src/lessons/lessons.ts` so it shows on the homepage.
-3. Run the checks listed in the [README](README.md#check-it), then open a pull request.
+3. Add anything you learned to [what we've learned](docs/learnings.md).
+4. Run the checks listed in the [README](README.md#check-it), then open a pull request.
