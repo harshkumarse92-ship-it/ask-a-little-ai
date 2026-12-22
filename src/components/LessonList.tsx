@@ -37,7 +37,7 @@ export const LessonList = () => {
           All lessons
         </h2>
         <ol className="flex flex-col gap-3">
-          {lessons.map(({ slug, title, question, picture }, index) => (
+          {lessons.map(({ slug, title, activity, picture }, index) => (
             <li
               key={slug}
               className="relative flex items-center gap-4 rounded-2xl border-2 border-control bg-surface p-4 transition-colors focus-within:outline-3 focus-within:outline-offset-3 focus-within:outline-ink hover:border-action motion-reduce:transition-none sm:gap-6 sm:px-6"
@@ -59,7 +59,7 @@ export const LessonList = () => {
                     {title}
                   </Link>
                 </h3>
-                <p className="text-body text-muted">{question}</p>
+                <p className="text-body text-muted">{activity}</p>
               </div>
               <svg
                 viewBox="0 0 24 24"

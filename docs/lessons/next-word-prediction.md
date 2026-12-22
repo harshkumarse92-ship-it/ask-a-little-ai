@@ -1,4 +1,4 @@
-# Lesson 1: You are the AI
+# Lesson 1: How chatbots pick their words
 
 **Status:** built and rehearsed with AI agents, but not tested with real beginners yet.
 

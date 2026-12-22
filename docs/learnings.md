@@ -19,6 +19,7 @@ If a new finding disagrees with an old one, keep both rows and say which one we 
 
 | Date | What we learned | How we know | What we changed |
 | --- | --- | --- | --- |
+| 2026-12-22 | "You are the AI" and "Teach Little AI" didn't make sense as titles. They described the game, not what you learn. | Our own review: the project owner found them confusing | Titles now say what you'll learn, and the line below says what you'll do. New rule added |
 | 2026-12-22 | Two big buttons won't work as lessons grow. People need one next step and a list that's easy to scan. | Our own review: the project owner raised it. Also research: [cards and lists](https://www.nngroup.com/articles/cards-component/), [one main button](https://design-system.service.gov.uk/components/button/) | New homepage, and a "Go to lesson 2" button after lesson 1 |
 | 2026-12-22 | Lesson 1 never corrected the idea that a chatbot looks up answers. | AI rehearsal, 6 agents | The last screen now says it doesn't |
 | 2026-12-22 | The heading for picking "Zubrov" celebrated a made-up answer. | AI rehearsal | The heading now says it's made up |

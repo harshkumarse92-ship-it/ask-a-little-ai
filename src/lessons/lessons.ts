@@ -4,23 +4,29 @@ import type { PictureName } from "@/components/Picture";
 export const lessons = [
   {
     slug: "next-word-prediction",
-    title: "You are the AI",
-    question: "How does a chatbot pick its words?",
+    title: "How chatbots pick their words",
+    activity: "Play the chatbot. Guess the next word.",
     picture: "question",
   },
   {
     slug: "learning-from-examples",
-    title: "Teach Little AI",
-    question: "How does AI learn new things?",
+    title: "How AI learns",
+    activity: "Be the teacher. Pick good examples.",
     picture: "child",
   },
 ] as const satisfies readonly {
   slug: string;
+  /** What the player will learn. */
   title: string;
-  question: string;
+  /** What the player will do. */
+  activity: string;
   picture: PictureName;
 }[];
 
 export type LessonSlug = (typeof lessons)[number]["slug"];
 
 export const getLessonHref = (slug: LessonSlug) => `/lessons/${slug}`;
+
+/** The title shown on the browser tab. */
+export const getPageTitle = (slug: LessonSlug) =>
+  `${lessons.find((lesson) => lesson.slug === slug)?.title} | Ask a Little AI`;

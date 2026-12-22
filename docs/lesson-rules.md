@@ -84,7 +84,9 @@ Lessons 1 and 2 were built before these rules, so they don't follow all of them 
 - **One main button per screen.** Use `chunkyButton` once. Any second choice uses `quietButton`.
 - **Always show the next step.** A finished lesson leads to the next one. The last lesson leads to the full list.
 - **Keep lessons in one list, in order.** Lists are easier to scan than tiles.
-- **Every row looks the same:** picture, lesson number, title, and one short question it answers.
+- **Every row looks the same:** picture, lesson number, title, and one short line.
+- **The title says what you'll learn.** Someone who has never seen the site should understand it on its own: "How AI learns", not "Teach Little AI". Don't use game names or characters they haven't met yet.
+- **The line below says what you'll do,** such as "Guess the next word."
 - **One link per row.** The title is the link, and the whole row can be pressed.
 - **Mark finished lessons with the word "Played".** No scores, streaks or locked lessons.
 - **Past about 8 lessons, group them** under short topic headings. That number is our guess, so check it with beginners.

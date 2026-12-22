@@ -1,4 +1,4 @@
-# Lesson 2: Teach Little AI
+# Lesson 2: How AI learns
 
 **Status:** built, but not tested with real beginners yet.
 
