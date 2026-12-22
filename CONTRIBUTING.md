@@ -1,0 +1,21 @@
+# Contributing
+
+Keep each pull request small: one lesson, or one fix.
+
+## What makes a lesson
+
+1. **One idea.** If it needs two, make two lessons.
+2. **A story** from everyday life, about 20 seconds to read.
+3. **A game**, about 2 minutes, that works with a keyboard and a screen reader.
+4. **One takeaway sentence.**
+5. **"What we simplified"**, a short note on what the lesson left out.
+
+Simple, but never wrong. Label made-up numbers as made up.
+
+Lessons are scripted: no AI API calls, no accounts and no personal data.
+
+## Steps
+
+1. Write the lesson plan in `docs/lessons/` and try it on paper with 3 people who don't work in tech.
+2. Create a branch from `main` and build it, with tests.
+3. Run the checks listed in the [README](README.md#check-it), then open a pull request.

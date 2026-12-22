@@ -1,0 +1,2 @@
+export const chunkyButton =
+  "inline-flex cursor-pointer items-center justify-center gap-3 rounded-2xl border-3 border-ink px-6 py-3 font-display text-xl font-semibold text-ink shadow-[0_5px_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-none focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none";

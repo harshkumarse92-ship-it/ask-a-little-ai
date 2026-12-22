@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-nunito), Arial, sans-serif;
+  --font-display: var(--font-fredoka), Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-sky: #d5efff;
+  --color-ink: #1d2550;
+  --color-sun: #ffd23f;
+  --color-coral: #ff9285;
+  --color-mint: #6fdcc0;
+
+  --animate-pop: pop 0.4s ease-out backwards;
+  --animate-bob: bob 3s ease-in-out infinite;
+  --animate-blink: blink 4s infinite;
+  --animate-grow: grow 0.8s ease-out backwards;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    70% {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sky);
+  color: var(--color-ink);
+  font-family: var(--font-nunito), Arial, sans-serif;
 }
