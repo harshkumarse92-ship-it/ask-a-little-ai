@@ -1,6 +1,21 @@
 {
   "name": "ask-a-little-ai",
   "version": "0.1.0",
+  "description": "Free three-minute games that teach complete beginners how AI works.",
+  "keywords": [
+    "ai-literacy",
+    "artificial-intelligence",
+    "chatbots",
+    "education",
+    "beginners",
+    "learning-games"
+  ],
+  "homepage": "https://harshkumarse92-ship-it.github.io/ask-a-little-ai/",
+  "bugs": "https://github.com/harshkumarse92-ship-it/ask-a-little-ai/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshkumarse92-ship-it/ask-a-little-ai.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",

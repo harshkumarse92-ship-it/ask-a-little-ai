@@ -6,6 +6,18 @@ export const SITE_NAME = "Ask a Little AI";
 export const SITE_URL =
   "https://harshkumarse92-ship-it.github.io/ask-a-little-ai";
 
+/** Where the code is. */
+export const REPOSITORY_URL =
+  "https://github.com/harshkumarse92-ship-it/ask-a-little-ai";
+
+/** Shown when someone shares a link. Lives in public/. */
+const SOCIAL_IMAGE = {
+  url: `${SITE_URL}/social-preview.png`,
+  width: 1200,
+  height: 630,
+  alt: "Ask a Little AI. Learn how AI works, one small game at a time.",
+};
+
 type PageDetails = {
   /** Leave out the site name; it is added here. */
   title: string;
@@ -34,6 +46,8 @@ export const getPageMetadata = ({
       siteName: SITE_NAME,
       type: "website",
       locale: "en",
+      images: [SOCIAL_IMAGE],
     },
+    twitter: { card: "summary_large_image" },
   };
 };

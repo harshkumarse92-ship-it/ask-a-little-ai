@@ -1,39 +1,37 @@
 import Link from "next/link";
+import { HomeHero } from "@/components/HomeHero";
 import { LessonList } from "@/components/LessonList";
-import { LittleAi } from "@/components/LittleAi";
-import { getPageMetadata } from "@/site";
+import { textLink } from "@/components/textLink";
+import { getPageMetadata, REPOSITORY_URL, SITE_NAME } from "@/site";
 
 export const metadata = getPageMetadata({
   title: "Learn how AI works with small games",
   description:
-    "New to AI? Learn how it works with free two-minute games for beginners. Plain words, no code and no sign-up.",
+    "New to AI? Learn how it works with free 3-minute games for beginners. Plain words, no code and no sign-up.",
   path: "/",
 });
 
 const Home = () => (
-  <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-8 sm:gap-10 sm:py-14">
-    <div className="flex items-center gap-5 sm:gap-8">
-      <LittleAi mood="happy" className="w-24 sm:w-36" />
-      <div className="flex flex-col gap-2 sm:gap-3">
-        <h1 className="text-title font-bold tracking-tight text-balance">
-          Ask a Little AI
-        </h1>
-        <p className="text-lead text-muted">
-          Small games that explain big AI ideas.
-        </p>
-      </div>
-    </div>
-    <LessonList />
-    <p className="text-body">
-      Rather read?{" "}
-      <Link
-        href="/answers"
-        className="font-bold text-action underline underline-offset-4"
-      >
-        See AI explained in plain words
+  <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-5 pt-4 pb-10 sm:gap-12 sm:px-8 sm:pb-14">
+    <header className="flex min-h-11 items-center justify-between gap-4">
+      <p className="text-body font-bold">{SITE_NAME}</p>
+      <Link href="/answers" className={`text-small ${textLink}`}>
+        Prefer to read?
       </Link>
-    </p>
-  </main>
+    </header>
+    <main className="flex flex-col gap-12 sm:gap-20">
+      <HomeHero />
+      <LessonList />
+    </main>
+    <footer className="mt-4 border-t-2 border-line pt-6">
+      <p className="text-small text-muted">
+        Free and open source.{" "}
+        <a href={REPOSITORY_URL} className={textLink}>
+          Help make it better on GitHub
+        </a>
+      </p>
+    </footer>
+  </div>
 );
 
 export default Home;

@@ -1,5 +1,9 @@
 type SimplifiedProps = { points: string[] };
 
+/** Goes in every game’s list, so nobody thinks Little AI is real. */
+export const cartoonPoint =
+  "Little AI is a cartoon. People wrote its lines, and no real AI runs in this game. Real AI doesn’t have feelings like people do.";
+
 /** Every lesson ends by saying what it left out. */
 export const Simplified = ({ points }: SimplifiedProps) => (
   <div className="max-w-reading border-t-2 border-frame pt-6">

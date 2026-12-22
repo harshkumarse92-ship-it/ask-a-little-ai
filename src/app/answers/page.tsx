@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { chunkyButton } from "@/components/chunkyButton";
 import { Simplified } from "@/components/Simplified";
+import { textLink } from "@/components/textLink";
 import { answers } from "@/lessons/answers";
 import { getLessonHref, lessons } from "@/lessons/lessons";
 import { getPageMetadata } from "@/site";
@@ -8,11 +9,9 @@ import { getPageMetadata } from "@/site";
 export const metadata = getPageMetadata({
   title: "AI explained in plain words",
   description:
-    "Short, plain answers for beginners: how a chatbot writes its answers, and how AI learns. No jargon.",
+    "Short, plain answers for beginners: how AI works, why it makes things up, and how to use it well. No jargon.",
   path: "/answers",
 });
-
-const textLink = "font-bold text-action underline underline-offset-4";
 
 const AnswersPage = () => (
   <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-4 sm:gap-14 sm:pb-14">

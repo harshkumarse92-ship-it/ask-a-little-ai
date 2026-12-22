@@ -1,4 +1,5 @@
 import type { PictureName } from "@/components/Picture";
+import type { Question } from "../question";
 
 export type Choice = {
   word: string;
@@ -66,3 +67,22 @@ export const cards: Card[] = [
       "Trick question! Zubrovia isn’t a real country. “Zubrov” just sounds right. I can sound sure and still be wrong, so check the facts that matter.",
   },
 ];
+
+/** Uses the idea somewhere new, before the big idea is shown. */
+export const lastQuestion: Question = {
+  id: "birthday-poem",
+  question: "Where did the poem come from?",
+  prompt: "Someone asked me for a birthday poem about their cat, Biscuit. I wrote one!",
+  examples: [],
+  choices: [
+    { label: "a list of ready-made poems", pictures: [] },
+    { label: "little guesses, one after another", pictures: [] },
+    { label: "a person typed it", pictures: [] },
+  ],
+  best: "little guesses, one after another",
+  bestTag: "The answer",
+  matchHeading: "Yes! Little AI guessed it, bit by bit.",
+  otherHeading: "Good try! Little AI guessed it, bit by bit.",
+  explanation:
+    "There was no ready-made poem about Biscuit. I guessed the first bit, then the next, until the poem was done.",
+};

@@ -32,8 +32,6 @@ Then build the lesson this way:
 - **Say that Little AI is a cartoon.** Real AI doesn't have feelings like people do.
 - **The game must be the thinking.** Don't add points, badges or fun facts that don't teach the idea.
 
-Lessons 1 and 2 were built before these rules, so they don't follow all of them yet. Both need a closing question and the cartoon line. Lesson 2 also needs a common wrong idea and a question from lesson 1.
-
 ## Questions
 
 - **One obvious answer.** Never offer two choices that are both sensible. "I drink my morning ___" with coffee and tea confused people.
@@ -56,6 +54,14 @@ Lessons 1 and 2 were built before these rules, so they don't follow all of them 
 - Explain a new term where it first appears, and only add one if the lesson needs it.
 - Explain a comparison: "A chatbot is a bit like that. It has read a LOT of words."
 - Simple, but never wrong. If a plain sentence has an exception, put it in "What we simplified": "Some chatbots can also search the web."
+
+## Safety and facts
+
+- **Safety advice must still be right when things go wrong.** Don't promise "Mum will pick up if the call was real." After a real accident, she might not. Say what to do next.
+- **Be serious when it's serious.** No jokes about pain, money lost or sad feelings.
+- **Players never type anything.** Then nobody can share a real secret by mistake.
+- **Say "most experts think" when nobody knows for sure,** such as whether AI has feelings.
+- **Link a source for every fact** in the lesson doc, and say how much of it you read.
 
 ## Pictures and icons
 
@@ -81,17 +87,20 @@ Lessons 1 and 2 were built before these rules, so they don't follow all of them 
 
 ## Homepage and moving between lessons
 
+- **The main heading says what you'll learn.** The project name alone sounds like a chatbot you can ask questions.
+- **Show a game, don't only describe one.** New visitors get one real question to try. Don't reuse a question from a lesson.
+- **Welcome people back.** Once they've played a lesson, show the next one instead of the sample question.
 - **One main button per screen.** Use `chunkyButton` once. Any second choice uses `quietButton`.
 - **Always show the next step.** A finished lesson leads to the next one. The last lesson leads to the full list.
 - **Keep lessons in one list, in order.** Lists are easier to scan than tiles.
-- **Every row looks the same:** picture, lesson number, title, and one short line.
+- **Every row looks the same:** picture, lesson number, title, and one short line. Keep rows short, so a phone shows several at once.
 - **The title says what you'll learn.** Someone who has never seen the site should understand it on its own: "How AI learns", not "Teach Little AI". Don't use game names or characters they haven't met yet.
 - **The line below says what you'll do,** such as "Guess the next word."
 - **One link per row.** The title is the link, and the whole row can be pressed.
 - **Mark finished lessons with the word "Played".** No scores, streaks or locked lessons.
-- **Past about 8 lessons, group them** under short topic headings. That number is our guess, so check it with beginners.
+- **Past about 8 lessons, group them** under short topic headings, each with one line saying what it covers. That number is our guess, so check it with beginners.
 
-To add a lesson, add it to `src/lessons/lessons.ts` and its answer to `src/lessons/answers.ts`. The homepage, the next lesson button, the answers page and the sitemap update themselves.
+To add a lesson, follow the steps in [CONTRIBUTING.md](../CONTRIBUTING.md#add-a-lesson). Write the words in `src/lessons/<slug>/content.tsx`, and `LessonGame` turns them into screens. The `BigIdea` component adds the "What we simplified" list for you.
 
 ## Help people and AI tools find it
 
@@ -104,6 +113,7 @@ Many AI tools read a page without playing the game, so they never see what is be
 - **Every page needs its own title and description.** Use `getPageMetadata`.
 - **Add the lesson to the table in the [README](../README.md).**
 - **Write for people, not for robots.** No repeated keywords, hidden text or made-up claims.
+- **Keep all the answers on one page.** Don't make a page for every way of asking the same question. Google can treat that as spam.
 
 ## Before you publish
 

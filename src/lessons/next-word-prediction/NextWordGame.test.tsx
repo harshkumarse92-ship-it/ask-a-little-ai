@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { NextWordGame } from "./NextWordGame";
-import { cards } from "./cards";
+import { cards, lastQuestion } from "./cards";
 
 const clickButton = (name: string) =>
   fireEvent.click(screen.getByRole("button", { name }));
@@ -15,6 +15,14 @@ describe("cards", () => {
     const total = choices.reduce((sum, { chance }) => sum + chance, 0);
 
     expect(total).toBe(100);
+  });
+});
+
+describe("lastQuestion", () => {
+  it("has one best choice", () => {
+    const { choices, best } = lastQuestion;
+
+    expect(choices.filter(({ label }) => label === best)).toHaveLength(1);
   });
 });
 
@@ -82,6 +90,24 @@ describe("NextWordGame", () => {
     ).toHaveFocus();
   });
 
+  it("stays friendly when the last pick is the common wrong idea", () => {
+    startGame();
+    clickButton("umbrella");
+    clickButton("Next card");
+    clickButton("sunglasses");
+    clickButton("Next card");
+    clickButton("Zubrov");
+    clickButton("Last question");
+
+    clickButton("a list of ready-made poems");
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Good try! Little AI guessed it, bit by bit.",
+      }),
+    ).toHaveFocus();
+  });
+
   it("plays through to the big idea and restarts", () => {
     startGame();
 
@@ -91,6 +117,17 @@ describe("NextWordGame", () => {
     clickButton("sunglasses");
     clickButton("Next card");
     clickButton("Zubrov");
+    clickButton("Last question");
+    expect(
+      screen.getByRole("heading", { name: "Where did the poem come from?" }),
+    ).toHaveFocus();
+    expect(screen.queryByText("What we simplified")).not.toBeInTheDocument();
+    clickButton("little guesses, one after another");
+    expect(
+      screen.getByRole("heading", {
+        name: "Yes! Little AI guessed it, bit by bit.",
+      }),
+    ).toHaveFocus();
     clickButton("See the big idea");
 
     expect(
@@ -98,6 +135,7 @@ describe("NextWordGame", () => {
     ).toHaveFocus();
     expect(screen.getByText(/looks up a ready-made answer/)).toBeInTheDocument();
     expect(screen.getByText("What we simplified")).toBeInTheDocument();
+    expect(screen.getByText(/Little AI is a cartoon/)).toBeInTheDocument();
 
     expect(
       screen.getByRole("link", { name: "Go to lesson 2" }),

@@ -1,5 +1,5 @@
 import { LittleAi } from "@/components/LittleAi";
-import { Simplified } from "@/components/Simplified";
+import { cartoonPoint, Simplified } from "@/components/Simplified";
 import { SpeechBubble } from "@/components/SpeechBubble";
 
 const builtWords = ["I’ll", "take", "my", "umbrella"];
@@ -9,6 +9,7 @@ const simplifiedPoints = [
   "Real AI guesses “tokens”. A token can be a whole word or a piece of one.",
   "It has thousands of tokens to choose from, not three. It doesn’t always use its top guess.",
   "Chatbots also get extra training to be helpful.",
+  cartoonPoint,
 ];
 
 export const BigIdea = () => (

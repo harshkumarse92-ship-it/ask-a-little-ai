@@ -76,6 +76,19 @@ const pictures = {
       <path d="M11 11V6" stroke="#7c5a3c" strokeWidth="6" />
     </>
   ),
+  cupWithHandle: (
+    <>
+      <path d="M44 23h5a9 9 0 0 1 0 19h-5" stroke="#23876f" strokeWidth="6" />
+      <path d="M9 14h37v28a13 13 0 0 1-13 13H22A13 13 0 0 1 9 42z" fill="#23876f" />
+      <path d="M17 23v15" stroke={white} strokeWidth="4" />
+    </>
+  ),
+  cupNoHandle: (
+    <>
+      <path d="M13 14h38v28a13 13 0 0 1-13 13H26a13 13 0 0 1-13-13z" fill="#23876f" />
+      <path d="M21 23v15" stroke={white} strokeWidth="4" />
+    </>
+  ),
   dog: (
     <>
       <rect x="13" y="10" width="38" height="46" rx="18" fill="#c9803a" />
@@ -156,6 +169,96 @@ const pictures = {
         <circle cx="40" cy="30" r="5" />
         <circle cx="31" cy="43" r="4.5" />
       </g>
+    </>
+  ),
+  book: (
+    <>
+      <path d="M12 8h36a6 6 0 0 1 6 6v43H18a8 8 0 0 1-8-8V10z" fill="#6a59b0" />
+      <path d="M54 45H18a6 6 0 0 0 0 12h36z" fill={white} stroke="#6a59b0" strokeWidth="4" />
+      <path d="M22 19h20M22 28h13" stroke={white} strokeWidth="4" />
+    </>
+  ),
+  magnifier: (
+    <>
+      <path d="M40 40l16 16" stroke="#7c5a3c" strokeWidth="9" />
+      <circle cx="26" cy="26" r="18" fill={white} stroke="#23876f" strokeWidth="6" />
+      <path d="M18 26l6 6 11-12" stroke={ink} strokeWidth="5" />
+    </>
+  ),
+  cake: (
+    <>
+      <path d="M32 21V12" stroke="#8c7bd1" strokeWidth="5" />
+      <path d="M32 2q5 6 0 9-5-3 0-9z" fill="#ffc94d" stroke="#ffc94d" strokeWidth="2" />
+      <path d="M9 34a11 11 0 0 1 11-11h24a11 11 0 0 1 11 11v22H9z" fill="#c9803a" />
+      <path d="M9 34a11 11 0 0 1 11-11h24a11 11 0 0 1 11 11v3q-5.75 7-11.5 0-5.75 7-11.5 0-5.75 7-11.5 0-5.75 7-11.5 0z" fill="#f2705c" />
+      <path d="M5 57h54" stroke={ink} strokeWidth="4" />
+    </>
+  ),
+  padlock: (
+    <>
+      <path d="M19 30V20a13 13 0 0 1 26 0v10" stroke="#7f8ba3" strokeWidth="7" />
+      <rect x="9" y="28" width="46" height="31" rx="8" fill="#23876f" />
+      <circle cx="32" cy="41" r="4.5" fill={white} />
+      <path d="M32 42v8" stroke={white} strokeWidth="5" />
+    </>
+  ),
+  signpost: (
+    <>
+      <path d="M32 7v52" stroke="#7c5a3c" strokeWidth="7" />
+      <path d="M12 11h33l10 8-10 8H12z" fill="#23876f" />
+      <path d="M52 32H19L9 40l10 8h33z" fill="#8c7bd1" />
+      <path d="M21 19h16M27 40h16" stroke={white} strokeWidth="4" />
+    </>
+  ),
+  heart: (
+    <>
+      <path d="M32 57Q4 38 6 22 9 7 22 8q7 1 10 9 3-8 10-9 13-1 16 14 2 16-26 35z" fill="#f2705c" />
+      <path d="M16 20q1-4 5-4" stroke={white} strokeWidth="4" />
+    </>
+  ),
+  scales: (
+    <>
+      <path d="M32 9v47M18 57h28" stroke="#7c5a3c" strokeWidth="6" />
+      <path d="M11 22 53 12" stroke="#7c5a3c" strokeWidth="5" />
+      <path d="M11 22 5 39M11 22l7 17M53 12l-7 17M53 12l6 17" stroke={ink} strokeWidth="2.5" />
+      <path d="M2 39h19a9.5 9.5 0 0 1-19 0zM43 29h19a9.5 9.5 0 0 1-19 0z" fill="#8c7bd1" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="14" y="4" width="36" height="56" rx="8" fill={ink} />
+      <rect x="19" y="11" width="26" height="38" rx="3" fill={white} />
+      <path d="M25 21h14M25 29h14M25 37h8" stroke="#8c7bd1" strokeWidth="4" />
+      <circle cx="32" cy="54.5" r="2.2" fill={white} />
+    </>
+  ),
+  letter: (
+    <>
+      <rect x="5" y="13" width="54" height="39" rx="6" fill="#3fb899" />
+      <path d="M8 18l24 19 24-19" stroke={white} strokeWidth="4.5" />
+    </>
+  ),
+  medicine: (
+    <>
+      <rect x="17" y="5" width="30" height="13" rx="4" fill="#7f8ba3" />
+      <path d="M16 18h32a5 5 0 0 1 5 5v30a7 7 0 0 1-7 7H18a7 7 0 0 1-7-7V23a5 5 0 0 1 5-5z" fill="#c9803a" />
+      <path d="M11 28h42v21H11z" fill={white} />
+      <path d="M20 35h24M20 42h14" stroke={ink} strokeWidth="3.5" />
+    </>
+  ),
+  shoe: (
+    <>
+      <path d="M8 18q8 6 17 0l12 14q3 3 9 4 12 2 12 12v3H7V24z" fill="#8c7bd1" />
+      <path d="M7 53h51" stroke={ink} strokeWidth="6" />
+      <path d="M28 32l6-5M34 38l6-5" stroke={white} strokeWidth="4" />
+    </>
+  ),
+  pirateHat: (
+    <>
+      <path d="M4 47Q14 12 32 11t28 36q-28-13-56 0z" fill={ink} />
+      <path d="M6 50q26-12 52 0" stroke="#e2503d" strokeWidth="6" />
+      <circle cx="32" cy="25" r="7" fill={white} />
+      <path d="M22 38l20-7M42 38l-20-7" stroke={white} strokeWidth="3" />
     </>
   ),
 } satisfies Record<string, React.ReactNode>;

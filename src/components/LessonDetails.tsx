@@ -1,20 +1,22 @@
 import { answers } from "@/lessons/answers";
-import { getLessonHref, getLessonTitle, type LessonSlug } from "@/lessons/lessons";
+import { getLessonHref, type Lesson } from "@/lessons/lessons";
 import { SITE_NAME, SITE_URL } from "@/site";
 
-type LessonDetailsProps = { slug: LessonSlug };
+type LessonDetailsProps = { lesson: Lesson };
 
 /** Facts about a lesson that search engines and AI tools can read. Not shown on screen. */
-export const LessonDetails = ({ slug }: LessonDetailsProps) => {
+export const LessonDetails = ({
+  lesson: { slug, title },
+}: LessonDetailsProps) => {
   const details = {
     "@context": "https://schema.org",
     "@type": "LearningResource",
-    name: getLessonTitle(slug),
+    name: title,
     description: answers[slug].shortAnswer,
     url: `${SITE_URL}${getLessonHref(slug)}`,
     learningResourceType: "Game",
     educationalLevel: "Beginner",
-    timeRequired: "PT2M",
+    timeRequired: "PT3M",
     inLanguage: "en",
     isAccessibleForFree: true,
     license: "https://opensource.org/license/mit",

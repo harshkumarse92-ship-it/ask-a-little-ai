@@ -1,6 +1,9 @@
 import type { Card } from "./cards";
 
-type SentenceProps = { card: Card; filledWord?: string };
+type SentenceProps = {
+  card: Pick<Card, "context" | "sentence">;
+  filledWord?: string;
+};
 
 export const Sentence = ({ card, filledWord }: SentenceProps) => (
   <p className="text-lead">
