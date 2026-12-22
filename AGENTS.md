@@ -19,3 +19,5 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Lesson rules
 
 Before you write or change a lesson, a screen, a picture, a colour or any wording, read [docs/lesson-rules.md](docs/lesson-rules.md) and follow it. Check your work against it before you say it is done.
+
+For a new lesson, write the plan in `docs/lessons/` first, including the goal, the common wrong idea and the new example. To test or rehearse a lesson, follow [docs/test-a-lesson.md](docs/test-a-lesson.md).

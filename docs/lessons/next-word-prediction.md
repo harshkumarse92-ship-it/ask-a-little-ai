@@ -1,6 +1,6 @@
 # Lesson 1: You are the AI
 
-**Status:** built, but not tested with real beginners yet.
+**Status:** built and rehearsed with AI agents, but not tested with real beginners yet.
 
 **Idea:** a chatbot writes by predicting the next small piece of text, again and again.
 
@@ -19,11 +19,15 @@ Pick the next word, then see the AI's chances for each choice. The chances are m
 | The capital of Zubrovia is ___ | Zubrov / Paris / "I don't know" |
 
 - After card 2: one word changed, so the chances changed. Context changes the guess.
-- After card 3: Zubrovia isn't a real country. A chatbot can still give an answer that sounds right.
+- After card 3: Zubrovia isn't a real country. A chatbot can still give an answer that sounds right. If the player picks Zubrov, the heading says it's made up instead of celebrating the match.
+
+## Common wrong idea
+
+It's easy to think a chatbot looks up a ready-made answer. The last screen says it doesn't.
 
 ## What we simplified
 
-Real AI predicts tokens, which can be whole words or pieces of words. It weighs up thousands of them and does not always use the most likely one. Chatbots also get extra training to be helpful.
+Real AI predicts tokens, which can be whole words or pieces of words. It weighs up thousands of them and does not always use the most likely one. Chatbots also get extra training to be helpful. Some chatbots can also search the web, but they still write the answer bit by bit.
 
 ## Paper test
 

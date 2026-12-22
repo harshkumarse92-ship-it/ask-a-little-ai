@@ -4,6 +4,28 @@ Follow these for every lesson and every screen. They apply to people and to AI c
 
 If a rule gets in the way of understanding, say so in the pull request and change the rule here.
 
+## Plan the learning first
+
+Answer these in the lesson plan before you build:
+
+1. **Goal:** "After this, they can ___." Choose something you can see them do.
+2. **Common wrong idea:** what do beginners already believe? Ask a few people. Don't guess.
+3. **New example:** which question, not used in the game, would show they understood?
+
+Then build the lesson this way:
+
+- **Ask before you tell.** Start with a guess or a puzzle, not a definition.
+- **One new idea per screen.** Show an example first, then give less help.
+- **Give every card a new job.** If two cards teach the same thing, cut one.
+- **Include one surprise** that makes people stop and think. It must teach the main idea.
+- **Name the wrong idea and correct it** in plain words: "It's easy to think a chatbot looks up a ready-made answer. It doesn't."
+- **End with a new example.** Ask people to use the idea somewhere new before you show the big idea.
+- **Bring back an old idea.** From lesson 2 on, start with one quick question from an earlier lesson.
+- **Say that Little AI is a cartoon.** Real AI doesn't have feelings like people do.
+- **The game must be the thinking.** Don't add points, badges or fun facts that don't teach the idea.
+
+Lessons 1 and 2 were built before these rules, so they don't follow all of them yet. Both need a closing question and the cartoon line. Lesson 2 also needs a common wrong idea and a question from lesson 1.
+
 ## Questions
 
 - **One obvious answer.** Never offer two choices that are both sensible. "I drink my morning ___" with coffee and tea confused people.
@@ -14,6 +36,8 @@ If a rule gets in the way of understanding, say so in the pull request and chang
 ## Results
 
 - **A pick never feels wrong.** Don't say "wrong", and don't show a sad or surprised face. Say "Fun pick! Little AI's guess was umbrella."
+- **Never celebrate a wrong answer.** If the pick is false, the heading must say so kindly, even when Little AI picked it too: "Zubrov sounds right, but it's made up!"
+- **Say why.** "Well done" teaches nothing. Every result explains the reason.
 - **Say who picked what.** Use "Your pick" and "Little AI's guess".
 - **Explain every chart** in one line above it, and write the number beside each bar.
 - **Say when numbers are made up.**
@@ -23,7 +47,7 @@ If a rule gets in the way of understanding, say so in the pull request and chang
 - Use common words and short sentences. Aim for 15 words or fewer.
 - Explain a new term where it first appears, and only add one if the lesson needs it.
 - Explain a comparison: "A chatbot is a bit like that. It has read a LOT of words."
-- Simple, but never wrong.
+- Simple, but never wrong. If a plain sentence has an exception, put it in "What we simplified": "Some chatbots can also search the web."
 
 ## Pictures and icons
 
@@ -47,17 +71,40 @@ If a rule gets in the way of understanding, say so in the pull request and chang
 - Check at phone width (375px): no sideways scrolling.
 - Everything works with a keyboard and a screen reader. Use `motion-safe:` for animation.
 
+## Homepage and moving between lessons
+
+- **One main button per screen.** Use `chunkyButton` once. Any second choice uses `quietButton`.
+- **Always show the next step.** A finished lesson leads to the next one. The last lesson leads to the full list.
+- **Keep lessons in one list, in order.** Lists are easier to scan than tiles.
+- **Every row looks the same:** picture, lesson number, title, and one short question it answers.
+- **One link per row.** The title is the link, and the whole row can be pressed.
+- **Mark finished lessons with the word "Played".** No scores, streaks or locked lessons.
+- **Past about 8 lessons, group them** under short topic headings. That number is our guess, so check it with beginners.
+
+To add a lesson, add it to `src/lessons/lessons.ts`. The homepage and the next lesson button update themselves.
+
 ## Before you publish
 
 1. Run the checks in the [README](../README.md#check-it).
 2. Play every answer at phone width and read each result.
 3. Go through this page once more.
-4. Show it to 3 to 5 beginners. Ask "What is this picture?" and "What did you learn?" If you haven't done this yet, say so in the lesson plan.
+4. [Test it](test-a-lesson.md) with 3 to 5 beginners. Also ask "What is this picture?" If you haven't done this yet, say so in the lesson plan. AI agents don't count as beginners.
 
 ## Where these come from
 
 - Colour: W3C on [text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum), [shape contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) and [use of colour](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)
 - Icons: [Nielsen Norman Group](https://www.nngroup.com/articles/icon-usability/)
-- Words: W3C on [clear content](https://www.w3.org/TR/coga-usable/), and the [ISO plain language standard](https://www.iplfederation.org/the-iso-plain-language-standard-part1)
+- Words: W3C on [clear content](https://www.w3.org/TR/coga-usable/), and the [ISO plain language standard](https://www.iplfederation.org/advancing-standards)
 - Pictures with words: [Mayer's learning research](https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf)
+- Homepage: [cards and lists](https://www.nngroup.com/articles/cards-component/), [one main button](https://design-system.service.gov.uk/components/button/), [showing what's completed](https://design-system.service.gov.uk/components/task-list/) and [one link per row](https://inclusive-components.design/cards/)
+- Asking questions: [a review of 222 classroom studies](https://gwern.net/doc/psychology/spaced-repetition/2021-yang.pdf), and [guessing before being told](https://link.springer.com/article/10.1007/s10648-023-09814-5)
+- Bringing ideas back: [a review of study methods](https://www.aft.org/ae/fall2013/dunlosky)
+- Wrong ideas: [correcting them directly](https://link.springer.com/article/10.1007/s10648-021-09656-z)
+- Saying why: [a review of feedback](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full)
+- Not guessing what beginners know: [the curse of knowledge](https://link.springer.com/article/10.3758/s13421-022-01382-3)
+- Little AI is a cartoon: [how showing AI as a companion changes beliefs](https://cogtoolslab.github.io/pdf/pdfa/chen_chi_2026.pdf)
+- Points and extras: [gamification](https://link.springer.com/article/10.1007/s11423-023-10337-7) and [unrelated extras](https://news.wsu.edu/press-release/2020/03/19/seductive-details-inhibit-learning)
+- One surprise, and a new job for every card: our own suggestions after rehearsing lesson 1 with AI agents. Real beginners haven't confirmed them.
 - The rest: what we learned from building and playing lesson 1
+
+Most of these studies weren't about adults learning AI. If a real beginner shows a rule is wrong, change the rule.
