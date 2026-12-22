@@ -33,7 +33,11 @@ describe("NextWordGame", () => {
 
     expect(screen.getByText("70 out of 100")).toBeInTheDocument();
     expect(screen.getByText(/made these numbers up/i)).toBeInTheDocument();
-    expect(screen.getByText(/same as my top guess/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "You and Little AI both picked coffee!",
+      }),
+    ).toHaveFocus();
   });
 
   it("tells the player when their pick differs from the top guess", () => {
@@ -42,9 +46,24 @@ describe("NextWordGame", () => {
     clickButton("bicycle");
 
     expect(
-      screen.getByRole("heading", { name: "You picked bicycle!" }),
+      screen.getByRole("heading", {
+        name: "You picked bicycle. Little AI picked coffee.",
+      }),
     ).toHaveFocus();
-    expect(screen.getByText(/my top guess is coffee/i)).toBeInTheDocument();
+  });
+
+  it("praises the player for saying they don’t know", () => {
+    startGame();
+    clickButton("coffee");
+    clickButton("Next card");
+    clickButton("tea");
+    clickButton("Next card");
+
+    clickButton("“I don’t know”");
+
+    expect(
+      screen.getByRole("heading", { name: /honest answer/i }),
+    ).toHaveFocus();
   });
 
   it("plays through to the big idea and restarts", () => {

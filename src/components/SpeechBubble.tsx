@@ -6,11 +6,11 @@ export const SpeechBubble = ({
   className = "",
 }: SpeechBubbleProps) => (
   <div
-    className={`relative rounded-3xl border-3 border-ink bg-white px-5 py-4 ${className}`}
+    className={`relative rounded-2xl border-2 border-line bg-surface px-5 py-4 ${className}`}
   >
     <span
       aria-hidden="true"
-      className="absolute top-1/2 -left-[11px] size-4 -translate-y-1/2 rotate-45 border-b-3 border-l-3 border-ink bg-white"
+      className="absolute top-1/2 -left-2.25 size-4 -translate-y-1/2 rotate-45 border-b-2 border-l-2 border-line bg-surface"
     />
     {children}
   </div>

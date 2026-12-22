@@ -10,11 +10,22 @@
 }
 
 @theme {
-  --color-sky: #d5efff;
-  --color-ink: #1d2550;
-  --color-sun: #ffd23f;
-  --color-coral: #ff9285;
-  --color-mint: #6fdcc0;
+  /* A calm page. Colour is saved for what you press and for Little AI. */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-ink: #25304a;
+  --color-muted: #5d677f;
+  --color-line: #e3e7ef;
+
+  /* Things you press, and your own pick. */
+  --color-action: #2563eb;
+  --color-action-edge: #1a46b0;
+  --color-on-action: #ffffff;
+
+  /* Little AI, and its pick. */
+  --color-robot: #ffc94d;
+  --color-robot-edge: #d99a12;
+  --color-on-robot: #3d2c00;
 
   --animate-pop: pop 0.4s ease-out backwards;
   --animate-bob: bob 3s ease-in-out infinite;
@@ -53,7 +64,7 @@
 }
 
 body {
-  background: var(--color-sky);
+  background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-nunito), Arial, sans-serif;
 }

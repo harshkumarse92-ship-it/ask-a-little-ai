@@ -3,6 +3,8 @@ export type Choice = {
   emoji: string;
   /** Made-up chance out of 100. A card's chances add up to 100. */
   chance: number;
+  /** Replaces the usual result heading when this pick deserves its own. */
+  resultHeading?: string;
 };
 
 export type Card = {
@@ -45,7 +47,12 @@ export const cards: Card[] = [
     choices: [
       { word: "Zubrov", emoji: "🏰", chance: 62 },
       { word: "Paris", emoji: "🗼", chance: 8 },
-      { word: "“I don’t know”", emoji: "🤷", chance: 30 },
+      {
+        word: "“I don’t know”",
+        emoji: "🤷",
+        chance: 30,
+        resultHeading: "Smart! “I don’t know” is the honest answer.",
+      },
     ],
     explanation:
       "Trick question! Zubrovia isn’t a real country. “Zubrov” just sounds right. I can sound sure and still be wrong, so check the facts that matter.",
