@@ -1,10 +1,14 @@
 # Ask a Little AI
 
-Free, three-minute games that teach complete beginners how AI works. For adults who are new to AI, in words a 10-year-old could follow. No code, no jargon and no sign-up.
+**Free 3-minute games that explain AI to complete beginners.** No code, no jargon and no sign-up.
 
-![Ask a Little AI: learn how AI works, one small game at a time](public/social-preview.png)
+### [Play it now](https://harshkumarse92-ship-it.github.io/ask-a-little-ai/)
 
-**Play it:** <https://harshkumarse92-ship-it.github.io/ask-a-little-ai/>
+<a href="https://harshkumarse92-ship-it.github.io/ask-a-little-ai/lessons/next-word-prediction">
+  <img src="docs/images/play-lesson-1.gif" width="560" alt="Lesson 1 being played. For “It’s raining. I’ll take my…”, the player and Little AI both pick umbrella. The clue changes to “It’s sunny” and both pick sunglasses.">
+</a>
+
+Does someone keep asking you what AI is? Send them the link. It's for adults who are new to AI, in words a 10-year-old could follow.
 
 ## What you can learn
 
@@ -63,7 +67,7 @@ npm run build
 
 ## Contribute
 
-You don't need to code to help. Tell us [what confused you](https://github.com/harshkumarse92-ship-it/ask-a-little-ai/issues/new/choose), or suggest a question for a new lesson.
+You don't need to code to help. If you like the project, a star helps other people find it. Tell us [what confused you](https://github.com/harshkumarse92-ship-it/ask-a-little-ai/issues/new/choose), or suggest a question for a new lesson.
 
 - [How to contribute](CONTRIBUTING.md)
 - [Lesson rules](docs/lesson-rules.md), and [what we've learned](docs/learnings.md)
