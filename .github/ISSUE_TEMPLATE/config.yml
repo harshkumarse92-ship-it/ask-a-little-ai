@@ -3,3 +3,6 @@ contact_links:
   - name: Play the games
     url: https://harshkumarse92-ship-it.github.io/ask-a-little-ai/
     about: See what the site does before you suggest a change.
+  - name: Report a security problem
+    url: https://github.com/harshkumarse92-ship-it/ask-a-little-ai/security/advisories/new
+    about: Keep it private, so nobody can use it before it's fixed.
