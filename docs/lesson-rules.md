@@ -84,6 +84,7 @@ Then build the lesson this way:
 - Keep paragraphs to about 65 characters a line with `max-w-reading`.
 - Check at phone width (375px): no sideways scrolling.
 - Everything works with a keyboard and a screen reader. Use `motion-safe:` for animation.
+- `npm test` scans every step of every lesson for common accessibility problems. It can't check colours, or whether a screen reader user would understand the page, so check those yourself.
 
 ## Homepage and moving between lessons
 
