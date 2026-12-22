@@ -60,6 +60,10 @@ describe("TeachGame", () => {
     ).toHaveFocus();
     expect(screen.getByText("What we simplified")).toBeInTheDocument();
 
+    expect(
+      screen.getByRole("link", { name: "See all lessons" }),
+    ).toHaveAttribute("href", "/");
+
     clickButton("Play again");
     expect(
       screen.getByRole("heading", { name: "How does AI learn?" }),

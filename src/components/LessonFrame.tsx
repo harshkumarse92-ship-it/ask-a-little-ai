@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { chunkyButton } from "./chunkyButton";
+import { getLessonHref, lessons, type LessonSlug } from "@/lessons/lessons";
+import { markPlayed } from "@/lessons/playedLessons";
+import { chunkyButton, quietButton } from "./chunkyButton";
 
 type LessonFrameProps = {
-  title: string;
+  slug: LessonSlug;
   heading: string;
   /** Counts from 0. */
   step: number;
@@ -18,7 +20,7 @@ type LessonFrameProps = {
 
 /** The page around every lesson: progress, heading and the way forward. */
 export const LessonFrame = ({
-  title,
+  slug,
   heading,
   step,
   stepCount,
@@ -28,6 +30,9 @@ export const LessonFrame = ({
 }: LessonFrameProps) => {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const lastHeading = useRef(heading);
+  const lessonIndex = lessons.findIndex((lesson) => lesson.slug === slug);
+  const nextLesson = lessons.at(lessonIndex + 1);
+  const isLastStep = step === stepCount - 1;
 
   // The clicked button disappears, so go back to the top and focus the heading.
   // This keeps keyboard and screen reader users in the right place.
@@ -36,6 +41,10 @@ export const LessonFrame = ({
     lastHeading.current = heading;
     headingRef.current?.focus();
   }, [heading]);
+
+  useEffect(() => {
+    if (isLastStep) markPlayed(slug);
+  }, [isLastStep, slug]);
 
   return (
     <main className="flex flex-1 flex-col">
@@ -53,7 +62,7 @@ export const LessonFrame = ({
           />
         </div>
         <h1 className="sr-only text-small font-bold text-muted sm:not-sr-only">
-          {title}
+          {lessons[lessonIndex].title}
         </h1>
       </header>
 
@@ -74,8 +83,24 @@ export const LessonFrame = ({
       {/* Sticky, so the way forward is always in reach on small screens. */}
       {nextLabel && (
         <footer className="sticky bottom-0 bg-canvas">
-          <div className="mx-auto w-full max-w-3xl px-5 pt-3 pb-5 sm:pb-10">
-            <button type="button" className={chunkyButton} onClick={onNext}>
+          <div
+            className={`mx-auto grid w-full max-w-3xl gap-3 px-5 pt-3 pb-5 sm:flex sm:pb-10 ${isLastStep ? "grid-cols-[1fr_auto]" : ""}`}
+          >
+            {isLastStep && (
+              <Link
+                href={nextLesson ? getLessonHref(nextLesson.slug) : "/"}
+                className={chunkyButton}
+              >
+                {nextLesson
+                  ? `Go to lesson ${lessonIndex + 2}`
+                  : "See all lessons"}
+              </Link>
+            )}
+            <button
+              type="button"
+              className={isLastStep ? quietButton : chunkyButton}
+              onClick={onNext}
+            >
               {nextLabel}
             </button>
           </div>

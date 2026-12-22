@@ -66,6 +66,22 @@ describe("NextWordGame", () => {
     ).toHaveFocus();
   });
 
+  it("says the made-up capital is made up when the player picks it", () => {
+    startGame();
+    clickButton("umbrella");
+    clickButton("Next card");
+    clickButton("sunglasses");
+    clickButton("Next card");
+
+    clickButton("Zubrov");
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Zubrov sounds right, but it’s made up!",
+      }),
+    ).toHaveFocus();
+  });
+
   it("plays through to the big idea and restarts", () => {
     startGame();
 
@@ -80,7 +96,12 @@ describe("NextWordGame", () => {
     expect(
       screen.getByRole("heading", { name: "You did it! Here’s the big idea" }),
     ).toHaveFocus();
+    expect(screen.getByText(/looks up a ready-made answer/)).toBeInTheDocument();
     expect(screen.getByText("What we simplified")).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("link", { name: "Go to lesson 2" }),
+    ).toHaveAttribute("href", "/lessons/learning-from-examples");
 
     clickButton("Play again");
     expect(

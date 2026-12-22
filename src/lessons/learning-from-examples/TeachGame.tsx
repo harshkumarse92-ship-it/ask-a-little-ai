@@ -40,7 +40,7 @@ export const TeachGame = () => {
 
   return (
     <LessonFrame
-      title="Teach Little AI"
+      slug="learning-from-examples"
       heading={getHeading()}
       step={step}
       stepCount={BIG_IDEA_STEP + 1}

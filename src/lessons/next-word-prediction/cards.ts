@@ -48,7 +48,12 @@ export const cards: Card[] = [
     id: "made-up-country",
     sentence: "The capital of Zubrovia is",
     choices: [
-      { word: "Zubrov", picture: "city", chance: 62 },
+      {
+        word: "Zubrov",
+        picture: "city",
+        chance: 62,
+        resultHeading: "Zubrov sounds right, but it’s made up!",
+      },
       { word: "Paris", picture: "city", chance: 8 },
       {
         word: "“I don’t know”",

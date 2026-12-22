@@ -50,7 +50,7 @@ export const NextWordGame = () => {
 
   return (
     <LessonFrame
-      title="You are the AI"
+      slug="next-word-prediction"
       heading={getHeading()}
       step={step}
       stepCount={BIG_IDEA_STEP + 1}

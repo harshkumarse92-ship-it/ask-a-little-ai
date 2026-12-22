@@ -5,6 +5,7 @@ import { SpeechBubble } from "@/components/SpeechBubble";
 const builtWords = ["I’ll", "take", "my", "umbrella"];
 
 const simplifiedPoints = [
+  "Some chatbots can also search the web. They still write the answer bit by bit.",
   "Real AI guesses “tokens”. A token can be a whole word or a piece of one.",
   "It has thousands of tokens to choose from, not three. It doesn’t always use its top guess.",
   "Chatbots also get extra training to be helpful.",
@@ -28,10 +29,16 @@ export const BigIdea = () => (
         </p>
       </SpeechBubble>
     </div>
-    <p className="max-w-reading text-body">
-      A chatbot guesses the next little bit of text. Then the next. Then the
-      next. <strong>Again and again!</strong>
-    </p>
+    <div className="flex max-w-reading flex-col gap-4 text-body">
+      <p>
+        It’s easy to think a chatbot looks up a ready-made answer.{" "}
+        <strong>It doesn’t.</strong>
+      </p>
+      <p>
+        It guesses the next little bit of text. Then the next. Then the next.{" "}
+        <strong>Again and again!</strong>
+      </p>
+    </div>
     <Simplified points={simplifiedPoints} />
   </>
 );
