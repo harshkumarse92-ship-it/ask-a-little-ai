@@ -1,0 +1,29 @@
+name: Something confused me
+description: A word, picture, question or answer didn't make sense. You don't need to know any code.
+title: "Confusing: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you! If it confused you, it will confuse other people too. That's our mistake, not yours.
+  - type: input
+    id: where
+    attributes:
+      label: Where were you?
+      description: The lesson, and the question if you remember it.
+      placeholder: "Lesson 2, the question about zibs"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What confused you?
+      placeholder: "I picked... and then it said..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you think it meant, or what would be clearer?
+    validations:
+      required: false

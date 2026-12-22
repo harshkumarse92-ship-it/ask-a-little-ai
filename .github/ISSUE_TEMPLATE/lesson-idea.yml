@@ -1,0 +1,26 @@
+name: Lesson idea
+description: Suggest a question about AI that beginners ask.
+title: "Lesson idea: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: question
+    attributes:
+      label: What would a beginner ask?
+      placeholder: "Why does AI give a different answer each time?"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should they be able to do afterwards?
+      placeholder: "After this, they can..."
+    validations:
+      required: true
+  - type: textarea
+    id: wrong-idea
+    attributes:
+      label: What do beginners often get wrong about it?
+      description: Say if you heard this from a real person or if it's a guess.
+    validations:
+      required: false
