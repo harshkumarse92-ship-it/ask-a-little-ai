@@ -23,7 +23,10 @@ const Home = () => (
       <Link href="/lessons/next-word-prediction" className={chunkyButton}>
         Play game 1: You are the AI
       </Link>
-      <p className="text-body text-muted">2 minutes. No code. No sign-up.</p>
+      <Link href="/lessons/learning-from-examples" className={chunkyButton}>
+        Play game 2: Teach Little AI
+      </Link>
+      <p className="text-body text-muted">2 minutes each. No code. No sign-up.</p>
     </div>
   </main>
 );

@@ -1,7 +1,14 @@
 import { LittleAi } from "@/components/LittleAi";
+import { Simplified } from "@/components/Simplified";
 import { SpeechBubble } from "@/components/SpeechBubble";
 
 const builtWords = ["I’ll", "take", "my", "umbrella"];
+
+const simplifiedPoints = [
+  "Real AI guesses “tokens”. A token can be a whole word or a piece of one.",
+  "It has thousands of tokens to choose from, not three. It doesn’t always use its top guess.",
+  "Chatbots also get extra training to be helpful.",
+];
 
 export const BigIdea = () => (
   <>
@@ -25,19 +32,6 @@ export const BigIdea = () => (
       A chatbot guesses the next little bit of text. Then the next. Then the
       next. <strong>Again and again!</strong>
     </p>
-    <div className="max-w-reading border-t-2 border-frame pt-6">
-      <h3 className="text-body font-bold">What we simplified</h3>
-      <ul className="mt-2 flex list-disc flex-col gap-3 pl-5 text-body">
-        <li>
-          Real AI guesses “tokens”. A token can be a whole word or a piece of
-          one.
-        </li>
-        <li>
-          It has thousands of tokens to choose from, not three. It doesn’t
-          always use its top guess.
-        </li>
-        <li>Chatbots also get extra training to be helpful.</li>
-      </ul>
-    </div>
+    <Simplified points={simplifiedPoints} />
   </>
 );

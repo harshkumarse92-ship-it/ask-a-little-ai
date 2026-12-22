@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { chunkyButton } from "@/components/chunkyButton";
+import { useState } from "react";
+import { LessonFrame } from "@/components/LessonFrame";
 import { BigIdea } from "./BigIdea";
 import { cards, type Choice } from "./cards";
 import { PickWord } from "./PickWord";
@@ -28,35 +27,11 @@ const getNextLabel = (step: number) => {
   return "Next card";
 };
 
-const Progress = ({ step }: { step: number }) => (
-  <div aria-hidden="true" className="h-3 flex-1 rounded-full bg-line">
-    <div
-      className="h-full rounded-full bg-action transition-[width] duration-500 motion-reduce:transition-none"
-      style={{ width: `${((step + 1) / (BIG_IDEA_STEP + 1)) * 100}%` }}
-    />
-  </div>
-);
-
 export const NextWordGame = () => {
   const [step, setStep] = useState(STORY_STEP);
   const [picked, setPicked] = useState<Choice | null>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const hasPlayed = useRef(false);
-
-  // The clicked button disappears, so go back to the top and focus the heading.
-  // This keeps keyboard and screen reader users in the right place.
-  useEffect(() => {
-    if (!hasPlayed.current) return;
-    headingRef.current?.focus();
-  }, [step, picked]);
-
-  const handlePick = (choice: Choice) => {
-    hasPlayed.current = true;
-    setPicked(choice);
-  };
 
   const handleNext = () => {
-    hasPlayed.current = true;
     setPicked(null);
     setStep(step === BIG_IDEA_STEP ? STORY_STEP : step + 1);
   };
@@ -74,47 +49,20 @@ export const NextWordGame = () => {
   };
 
   return (
-    <main className="flex flex-1 flex-col">
-      <header className="mx-auto flex w-full max-w-3xl items-center gap-4 px-5 pt-4">
-        <Link
-          href="/"
-          className="flex min-h-11 items-center text-small font-bold text-muted underline underline-offset-4"
-        >
-          Home
-        </Link>
-        <Progress step={step} />
-        <h1 className="sr-only text-small font-bold text-muted sm:not-sr-only">You are the AI</h1>
-      </header>
-
-      <section
-        aria-label="Game"
-        className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-5 px-5 py-5 sm:justify-center sm:gap-7"
-      >
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          className="scroll-mt-24 text-heading font-bold tracking-tight text-balance outline-none"
-        >
-          {getHeading()}
-        </h2>
-        {step === STORY_STEP && <Story />}
-        {step === BIG_IDEA_STEP && <BigIdea />}
-        {card && !picked && <PickWord card={card} onPick={handlePick} />}
-        {card && picked && topChoice && (
-          <Result card={card} picked={picked} topChoice={topChoice} />
-        )}
-      </section>
-
-      {/* Sticky, so the way forward is always in reach on small screens. */}
-      {!isPicking && (
-        <footer className="sticky bottom-0 bg-canvas">
-          <div className="mx-auto w-full max-w-3xl px-5 pt-3 pb-5 sm:pb-10">
-            <button type="button" className={chunkyButton} onClick={handleNext}>
-              {getNextLabel(step)}
-            </button>
-          </div>
-        </footer>
+    <LessonFrame
+      title="You are the AI"
+      heading={getHeading()}
+      step={step}
+      stepCount={BIG_IDEA_STEP + 1}
+      nextLabel={isPicking ? undefined : getNextLabel(step)}
+      onNext={handleNext}
+    >
+      {step === STORY_STEP && <Story />}
+      {step === BIG_IDEA_STEP && <BigIdea />}
+      {card && !picked && <PickWord card={card} onPick={setPicked} />}
+      {card && picked && topChoice && (
+        <Result card={card} picked={picked} topChoice={topChoice} />
       )}
-    </main>
+    </LessonFrame>
   );
 };

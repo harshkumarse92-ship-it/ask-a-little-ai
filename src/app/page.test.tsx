@@ -13,12 +13,12 @@ describe("Home", () => {
     ).toBeInTheDocument();
   });
 
-  it("links to game 1", () => {
+  it.each([
+    [/game 1/i, "/lessons/next-word-prediction"],
+    [/game 2/i, "/lessons/learning-from-examples"],
+  ])("links to %s", (name, href) => {
     render(<Home />);
 
-    expect(screen.getByRole("link", { name: /game 1/i })).toHaveAttribute(
-      "href",
-      "/lessons/next-word-prediction",
-    );
+    expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
   });
 });

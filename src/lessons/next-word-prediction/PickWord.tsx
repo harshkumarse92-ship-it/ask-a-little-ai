@@ -1,5 +1,5 @@
+import { ChoiceButton } from "@/components/ChoiceButton";
 import { LittleAi } from "@/components/LittleAi";
-import { Picture } from "@/components/Picture";
 import { SpeechBubble } from "@/components/SpeechBubble";
 import type { Card, Choice } from "./cards";
 import { Sentence } from "./Sentence";
@@ -16,15 +16,12 @@ export const PickWord = ({ card, onPick }: PickWordProps) => (
     </div>
     <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
       {card.choices.map((choice) => (
-        <button
+        <ChoiceButton
           key={choice.word}
-          type="button"
-          className="flex min-h-16 cursor-pointer items-center gap-4 rounded-2xl border-2 border-b-4 border-control bg-surface px-5 py-3 text-left text-body font-bold transition hover:border-action active:translate-y-0.5 active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink motion-reduce:transition-none sm:flex-col sm:gap-3 sm:py-7 sm:text-center"
+          label={choice.word}
+          pictures={[choice.picture]}
           onClick={() => onPick(choice)}
-        >
-          <Picture name={choice.picture} className="size-11 sm:size-20" />
-          {choice.word}
-        </button>
+        />
       ))}
     </div>
   </>

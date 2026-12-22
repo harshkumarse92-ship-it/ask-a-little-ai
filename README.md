@@ -4,7 +4,7 @@ Small games that explain big AI ideas. For adults who are new to AI, in words a 
 
 **Play it:** <https://harshkumarse92-ship-it.github.io/ask-a-little-ai/>
 
-**Status:** early. The first lesson, [next-word prediction](docs/lessons/next-word-prediction.md), is playable but not yet tested with real beginners.
+**Status:** early. Two lessons are playable but not yet tested with real beginners: [next-word prediction](docs/lessons/next-word-prediction.md) and [learning from examples](docs/lessons/learning-from-examples.md).
 
 ## Run it
 
