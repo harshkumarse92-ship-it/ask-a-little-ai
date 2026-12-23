@@ -19,6 +19,7 @@ If a new finding disagrees with an old one, keep both rows and say which one we 
 
 | Date | What we learned | How we know | What we changed |
 | --- | --- | --- | --- |
+| 2026-12-22 | A real-life story can drift away from AI. A draft about a fake phone call had become general advice about phone tricks. | Our own review: the project owner asked us to keep it simple and about AI | New rule: every card must show something about AI |
 | 2026-12-22 | The homepage described the games but never showed one. | Our own review: the project owner asked for a better homepage | New visitors can try one question. New rule added. Check with real beginners that they notice it |
 | 2026-12-22 | "Ask a Little AI" as the main heading could sound like a chatbot you ask questions. This is our guess. | Our own review | The heading is now "Learn how AI works". Ask beginners "What is this site for?" |
 | 2026-12-22 | Ten separate boxes made a long list that was hard to scan on a phone. | Our own review, at phone width | Shorter rows, grouped in one box for each topic |

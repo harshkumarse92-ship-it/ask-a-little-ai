@@ -22,6 +22,7 @@ Answer these in the lesson plan before you build:
 
 Then build the lesson this way:
 
+- **Keep it about AI, and keep it simple.** Every card must show something about AI. If a card would work just as well without AI, cut it.
 - **Ask before you tell.** Start with a guess or a puzzle, not a definition.
 - **One new idea per screen.** Show an example first, then give less help.
 - **Give every card a new job.** If two cards teach the same thing, cut one.
